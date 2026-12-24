@@ -14,8 +14,8 @@ Windows 10/11 原生 Markdown 阅读器与编辑器：自研 CommonMark/GFM 解�
 | **工具** | 文档统计、外部编辑器、复制路径/名称、便携模式 (`--portable` / `mdview.portable`) |
 | **语言** | 英语、俄语、德语、西班牙语、中文、印地语（设置 → 语言，`--lang`） |
 | **公式/图表** | KaTeX/MathJax（约 210 个符号）、Mermaid：flowchart、sequence、pie、class、state、gantt、journey |
-| **安全** | 链接确认策略、禁止启动可执行文件、屏蔽 UNC、URL 清理、解析器/图片/文件限制、原子保存、`--force` |
-| **离线** | 不发起任何网络请求；远程图片仅标记不加载 |
+| **安全** | 链接确认策略、禁止启动可执行文件、屏蔽设备路径、按需支持 SMB/URL 来源、URL 清理、解析器/图片/文件限制、原子保存、`--force` |
+| **网络** | 仅按需：打开 http/https URL（`Ctrl+L`、CLI、拖放）与 SMB 路径及其相对图片/链接；本地文档不触发 SMB |
 
 ## Wiki 页面
 
@@ -36,3 +36,11 @@ Windows 10/11 原生 Markdown 阅读器与编辑器：自研 CommonMark/GFM 解�
 ## 许可
 
 PolyForm Noncommercial 1.0.0 — 见 [LICENSE](https://github.com/paulmann/MD.Viewer.Windows/blob/main/LICENSE)。
+
+## 1.8.0 新功能
+
+* **兼容性配置** — `full`、`commonmark`、`github`、`obsidian`（`--profile`，别名 `gfm`、`common-mark`、`cm`、`strict`）。
+* **Mermaid** — 新增九种原生类型：`sankey-beta`、`radar-beta`、`treemap-beta`、`kanban`、`packet-beta`、`requirementDiagram`、`architecture-beta`、C4 和 `zenuml`。
+* **编辑器** — 斜杠命令、HTML 剪贴板粘贴转为 Markdown、锚点/文件/emoji/TeX 自动补全。
+* **文档** — DOCX 导出/导入、草稿自动保存与历史快照、文件搜索（`Ctrl+Shift+F`）、离线链接检查（`--check-links`）和可重绑快捷键。
+* 575 项检查，0 条编译警告。

@@ -1,11 +1,11 @@
 # 命令行
 
 ```text
-mdview [file.md] [more.md …] [options]
+mdview [file.md | http(s)://… | \\server\share\file.md] [more…] [options]
 ```
 
-多个文件作为标签页打开。退出码：`0` 成功，`2` 参数错误/缺少输入/输出等于源文件，
-`3` 目标文件已存在且未加 `--force`。
+多个来源（本地文件、SMB/UNC 路径、http/https URL）作为标签页打开；`Ctrl+L` 可在窗口中打开 URL。
+退出码：`0` 成功，`2` 参数错误/缺少输入/输出等于源文件，`3` 目标文件已存在且未加 `--force`。
 
 ## 外观与导航
 
@@ -48,3 +48,11 @@ mdview [file.md] [more.md …] [options]
 开发参数：`--screenshot <file>` / `--screenshot-delay <ms>`、`--ui-dump`、`--menu-dump`、
 `--theme-clicks <n>`、`--width-clicks <n>`（≤1000）、`--scroll <px>`、`--prefs-shot <file>`、
 `--about-shot <file>`、`--save-icon <file>`；已存在文件需 `--force`。
+
+## 1.8.0 新增选项
+
+| 选项 | 含义 |
+| --- | --- |
+| `--profile <full\|commonmark\|github\|obsidian>` | Markdown 兼容性配置（接受别名 `gfm`、`common-mark`、`cm`、`strict`） |
+| `--check-links` | 本地 Markdown 文件的离线链接报告；退出码 `0` 正常、`1` 有坏链、`2` 参数/读取错误 |
+| `--export docx` | 最小 OOXML DOCX 导出 |

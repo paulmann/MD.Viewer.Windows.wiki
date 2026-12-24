@@ -3,6 +3,57 @@
 La historia canónica está en
 [CHANGELOG.md](https://github.com/paulmann/MD.Viewer.Windows/blob/main/CHANGELOG.md).
 
+## 1.8.0 — 2026-12-24
+
+* **Mermaid**: nativos `sankey-beta`, `radar-beta`, `treemap-beta`, `kanban`, `packet-beta`, `requirementDiagram`, `architecture-beta`, C4 y `zenuml` con validación y pruebas.
+* **Perfiles**: `full`, `commonmark`, `github`, `obsidian` (`--profile`, alias `gfm`, `common-mark`, `cm`, `strict`).
+* **Editor**: comandos de barra, pegado de HTML/CF_HTML como Markdown, autocompletado de anclas/archivos/emoji/TeX.
+* **Documentos**: exportación/importación DOCX, autoguardado con 20 instantáneas, búsqueda en archivos (`Ctrl+Shift+F`), comprobador de enlaces (`--check-links`), atajos reasignables.
+* **Calidad**: fuzzing, soak, benchmark de 120 KB; 575 comprobaciones, 0 advertencias; corregidos numeración de títulos, reintentos del portapapeles, desbordamiento de gantt, NaN/Infinity en pie y límite de columnas de block.
+
+## 1.7.0 — 2026-12-24
+
+* Experiencia de lectura: selección y menú contextual en vista renderizada; editor: menú de formato, auto-pares, operaciones de línea; fórmulas: física/química/unidades, etiquetas de ecuación, colores, macros; nativos `erDiagram`, `gitGraph`, `mindmap`, `timeline`, `quadrantChart`, `xychart`, `block`; adaptadores DOT/D2/PlantUML; subconjunto HTML seguro; formatos CSV/TSV, ipynb, RST, AsciiDoc, LaTeX, Rmd/qmd; exportación EPUB 3/PDF/SVG; 460 comprobaciones.
+
+## 1.6.3 — 2026-12-23
+
+* **Correcciones de la revisión de seguridad (MDV-001…009)**: los enlaces UNC se comprueban antes de
+  cualquier sondeo SMB (los documentos locales los rechazan, los documentos SMB permanecen en su
+  recurso compartido y la confirmación precede a `File.Exists`); ShellExecute usa una lista blanca
+  de imágenes/PDF; redirecciones e imágenes fijan la IP validada (sin rebinding), la caché del
+  resolutor tiene TTL y falla cerrada; la caché de imágenes es un LRU acotado con reducción de
+  escala y claves SHA-256 para data-URI; solo las firmas PNG/JPEG/GIF/WebP llegan a GDI+; la
+  exportación headless requiere `--allow-remote-images`; soltar pestañas exige un HWND propio vivo;
+  las imágenes remotas tienen 10 s por composición; recargar respeta el límite de 64 MB.
+  322 → 339 comprobaciones.
+
+## 1.6.2 — 2026-12-23
+
+* **Consentimiento para imágenes externas**: las imágenes http/https externas están bloqueadas por
+  defecto; si el documento abierto las usa, aparece una barra con **Permitir imágenes externas**
+  para ese documento/pestaña y vuelve a maquetar. Entrada en la paleta, seis idiomas, detección
+  `DocumentImages` por AST; exportación sin ventana e impresión siguen cargando imágenes. 319 → 322.
+
+## 1.6.1 — 2026-12-23
+
+* **Seguridad de la capa de fuentes**: se rechazan URL con credenciales, host vacío o más de 8 192
+  caracteres; las redirecciones se validan salto a salto (solo http/https con host, máx. 5, sin
+  https → http ni public → private); las imágenes remotas en hosts loopback/privados/link-local se
+  bloquean salvo que el documento esté en el mismo host; un documento https no carga imágenes http;
+  las imágenes SMB permanecen en el recurso del documento; 24 peticiones remotas por maquetación y
+  8 s de timeout; el HTML exportado elimina URL UNC y protocolo-relativas; los nombres de archivo
+  derivados de URL se sanean. 305 → 319 comprobaciones (`source security`).
+
+## 1.6.0 — 2026-12-23
+
+* **Fuentes URL y SMB**: apertura de URL http/https («Archivo → Abrir URL…», `Ctrl+L`, CLI,
+  arrastre, recientes, sesión) y rutas `\\server\share\…`; imágenes/enlaces relativos se resuelven
+  contra la URL/recurso, imágenes remotas con límites de 64 MB / 100 MP / 32 000 px, `--export`
+  acepta URL y los documentos URL se guardan con Guardar como. Se respeta el `Content-Type charset`;
+  los espacios de dispositivo siguen bloqueados; un documento local no activa SMB por una imagen UNC.
+* **Posición del menú**: el botón `…` es el primero en la esquina izquierda; los submenús permanecen
+  en su monitor (`--menu-dump` los informa); 305 comprobaciones.
+
 ## 1.5.0 — 2026-12-23
 
 * **Interfaz e instalador**: el título de la barra no se superpone a los botones de copiar; el selector de idioma es una lista desplegable; los textos de Acerca de/Ajustes/FindBar caben en los seis idiomas; el instalador está localizado en los seis idiomas de la interfaz.

@@ -1,11 +1,12 @@
 # Command line
 
 ```text
-mdview [file.md] [more.md …] [options]
+mdview [file.md | http(s)://… | \\server\share\file.md] [more…] [options]
 ```
 
-Several files open as tabs. Exit codes: `0` success, `2` bad arguments/missing input/output equal to
-source, `3` output already exists without `--force`.
+Several sources open as tabs (local files, SMB/UNC paths and http/https URLs). Exit codes: `0`
+success, `2` bad arguments/missing input/output equal to source, `3` output already exists without
+`--force`.
 
 ## Appearance
 
@@ -16,9 +17,16 @@ source, `3` output already exists without `--force`.
 | `--zoom <1.25\|125%\|+10%>` | zoom factor; non-finite values rejected |
 | `--width <px>` | reading column width (380…2400); cannot exceed the pane |
 | `--serif` / `--sans` | reading font family |
+| `--reading-font <name>` | body font family (empty = theme default) |
+| `--font-size <12…28>` | reading text size in dip (default 16) |
+| `--line-height <1.2…2.4>` | line-height multiplier (default 1.62) |
+| `--palette <json>` | palette overrides, e.g. `{"Surface":"#fdf6e3"}` |
+| `--focus` / `--no-focus` | focus mode: dim blocks outside the viewport centre |
 | `--numbering` / `--no-numbering` | number the headings |
 | `--toc` / `--no-toc` | outline sidebar |
-| `--line-numbers` / `--no-line-numbers`, `--wrap` / `--no-wrap` | code presentation |
+| `--line-numbers` / `--no-line-numbers` | line numbers in the editor and code blocks |
+| `--wrap` / `--no-wrap` | wrap long code lines |
+| `--collapse-code` / `--no-collapse-code` | collapse code blocks over 24 lines to a preview |
 | `--maximized`, `--fullscreen` | window state |
 | `--position <x,y>` | window origin in screen coordinates (used by a dragged tab) |
 
@@ -33,14 +41,20 @@ source, `3` output already exists without `--force`.
 
 | Switch | Meaning |
 | --- | --- |
-| `--export <html\|text\|png\|pdf\|md>` | export and exit, without a window (`pdf` writes PDF 1.4 through the layout engine) |
+| `--export <html\|text\|png\|pdf\|md\|epub\|svg>` | export and exit, without a window (`pdf` writes PDF 1.4 through the layout engine; `epub` builds an EPUB 3 archive; `svg` wraps the rendered page in one SVG with an embedded PNG) |
+| `--export-scale <0.5…4>` | raster scale for HTML/PNG/SVG/EPUB export |
+| `--paper <a4\|letter>` | page size for `--export pdf` (default `a4`) |
 | `--out <file>` | export target; defaults to the source name with a new extension |
 | `--force` | overwrite an existing output file (export, screenshots, dialog/icon captures) |
+| `--allow-remote-images` | let headless `--export png`/`pdf` load external http(s) images |
 | `--print` | open the print dialog |
 
 `--export` refuses to overwrite the source file (code `2`) and refuses an existing target without
-`--force` (code `3`). Text is decoded by BOM (UTF-8/UTF-16), strict UTF-8, then Windows-1251.
-`--export` shares the GUI parser/exporter: schemes are sanitized, raw HTML is never executed.
+`--force` (code `3`); the source may be an http/https URL (default output name taken from the URL
+path in the current directory). Text is decoded by BOM (UTF-8/UTF-16), an HTTP `Content-Type
+charset` hint (BOM wins), strict UTF-8, then Windows-1251. URL fetches use the system proxy, send no
+cookies, follow at most 5 redirects and stop at 64 MB. `--export` shares the GUI parser/exporter:
+schemes are sanitized, raw HTML is never executed.
 
 ## Other
 
@@ -73,3 +87,11 @@ reporting a bug. Existing outputs are refused without `--force`.
 | `--scroll <px>` | scroll the rendered view |
 | `--prefs-shot <file>`, `--about-shot <file>` | capture a dialog |
 | `--save-icon <file>` | write the generated application icon |
+
+## New in 1.8.0
+
+| Switch | Meaning |
+| --- | --- |
+| `--profile <full\|commonmark\|github\|obsidian>` | Markdown compatibility profile (`gfm`, `common-mark`, `cm`, `strict` are accepted aliases) |
+| `--check-links` | Offline link report for a local Markdown file; exit code `0` ok, `1` broken links, `2` usage/read error |
+| `--export docx` | Minimal OOXML DOCX export |

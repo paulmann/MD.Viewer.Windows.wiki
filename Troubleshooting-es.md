@@ -14,8 +14,10 @@ de la carpeta del documento. Otros archivos locales y rutas fuera de la carpeta 
 **nunca se lanzan**: solo se ofrece mostrarlos en el Explorador (`explorer.exe /select` vía
 `ArgumentList`).
 
-Las rutas UNC/red (`\\host\share`, `//host/share`, `file://server/...`) se ignoran en enlaces,
-imágenes, recientes, `OpenFile` y sesión para evitar peticiones SMB/NTLM. Los enlaces a
+Las rutas SMB/UNC (`\\server\share\…`, `file://server/...`) y las URL http/https se abren bajo
+demanda: «Archivo → Abrir URL…» (`Ctrl+L`), CLI o arrastrando al ventana. Las imágenes/enlaces
+relativos de un documento SMB/URL se resuelven contra él; un documento local sigue sin abrir una
+imagen UNC absoluta. Los espacios de dispositivo (`\\.\`, `\\?\`) se rechazan. Los enlaces a
 `png/jpg/jpeg/gif/webp/pdf` dentro de la carpeta abren por asociación del sistema. El HTML exportado
 elimina controles y `javascript:`, `data:text/html`, `file:`, `java<TAB>script:` malformado.
 
@@ -57,3 +59,10 @@ mdview.exe --version
 mdview.exe --diagnostics
 mdview.exe --ui-dump
 ```
+
+## Notas de la 1.8.0
+
+* Valor de `--profile` desconocido — la línea de comandos lo rechaza (`unknown profile`); en Ajustes se vuelve a `full`.
+* Se restauró un borrador al abrir — existe una instantánea de autoguardado más reciente que el archivo; guarda el documento o descarta el borrador.
+* `--check-links` funciona sin conexión solo con archivos locales; informa de esquemas inseguros, rutas UNC/dispositivo y anclas faltantes sin abrir nada.
+* La importación DOCX rechaza paquetes de más de 512 entradas o 32 MB descomprimidos y cualquier recorrido de rutas.

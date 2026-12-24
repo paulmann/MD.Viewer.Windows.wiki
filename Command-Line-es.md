@@ -1,11 +1,12 @@
 # Línea de comandos
 
 ```text
-mdview [file.md] [more.md …] [options]
+mdview [file.md | http(s)://… | \\server\share\file.md] [more…] [options]
 ```
 
-Varios archivos abren como pestañas. Códigos: `0` éxito, `2` argumentos incorrectos/entrada ausente/
-destino igual a la fuente, `3` destino existente sin `--force`.
+Varias fuentes (archivos locales, rutas SMB/UNC, URL http/https) abren como pestañas; `Ctrl+L` abre
+una URL en la ventana. Códigos: `0` éxito, `2` argumentos incorrectos/entrada ausente/destino igual a
+la fuente, `3` destino existente sin `--force`.
 
 ## Apariencia y navegación
 
@@ -49,3 +50,11 @@ Alias: `-m/--view`, `-l`, `-a`, `--outline`/`--sidebar`, `--max`, `-v`, `-h/-?`.
 Desarrollo: `--screenshot <file>` / `--screenshot-delay <ms>`, `--ui-dump`, `--menu-dump`,
 `--theme-clicks <n>`, `--width-clicks <n>` (≤1000), `--scroll <px>`, `--prefs-shot <file>`,
 `--about-shot <file>`, `--save-icon <file>`; un archivo existente requiere `--force`.
+
+## Novedades de la 1.8.0
+
+| Opción | Significado |
+| --- | --- |
+| `--profile <full\|commonmark\|github\|obsidian>` | Perfil de compatibilidad Markdown (se aceptan alias `gfm`, `common-mark`, `cm`, `strict`) |
+| `--check-links` | Informe offline de enlaces de un Markdown local; código `0` correcto, `1` enlaces rotos, `2` error de uso/lectura |
+| `--export docx` | Exportación DOCX OOXML mínima |

@@ -74,8 +74,8 @@
 - [समस्या निवारण](Troubleshooting-hi)
 - [चेंजलॉग](Changelog-hi)
 
-### Links
+### Ссылки
 
-- [Repository](https://github.com/paulmann/MD.Viewer.Windows)
-- [Releases](https://github.com/paulmann/MD.Viewer.Windows/releases)
+- [Репозиторий](https://github.com/paulmann/MD.Viewer.Windows)
+- [Релизы](https://github.com/paulmann/MD.Viewer.Windows/releases)
 - [Issues](https://github.com/paulmann/MD.Viewer.Windows/issues)

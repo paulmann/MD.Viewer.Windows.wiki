@@ -16,8 +16,8 @@ Windows 10/11 के लिए नेटिव Markdown रीडर और ए�
 | **टूल्स** | दस्तावेज़ आँकड़े, बाहरी एडिटर, पथ/नाम कॉपी, पोर्टेबल मोड (`--portable` / `mdview.portable`) |
 | **भाषाएँ** | अंग्रेज़ी, रूसी, जर्मन, स्पेनिश, चीनी, हिंदी (सेटिंग्स → भाषा, `--lang`) |
 | **फ़ॉर्मूले/डायग्राम** | KaTeX/MathJax (~210 प्रतीक), Mermaid: flowchart, sequence, pie, class, state, gantt, journey |
-| **सुरक्षा** | लिंक पुष्टि नीति, निष्पादन योग्य फ़ाइल नहीं चलती, UNC ब्लॉक, URL सैनिटाइज़र, पार्सर/चित्र/फ़ाइल सीमाएँ, परमाणु सेव, `--force` |
-| **ऑफ़लाइन** | कोई नेटवर्क अनुरोध नहीं — रिमोट चित्र केवल चिह्नित |
+| **सुरक्षा** | लिंक पुष्टि नीति, निष्पादन योग्य फ़ाइल नहीं चलती, डिवाइस पथ वर्जित, माँग पर SMB/URL स्रोत, URL सैनिटाइज़र, पार्सर/चित्र/फ़ाइल सीमाएँ, परमाणु सेव, `--force` |
+| **नेटवर्क** | केवल माँग पर: http/https URL (`Ctrl+L`, CLI, ड्रॉप) और SMB पथ उनके सापेक्ष चित्र/लिंक सहित; स्थानीय दस्तावेज़ SMB नहीं छूता |
 
 ## विकी पृष्ठ
 
@@ -38,3 +38,11 @@ README: [English](https://github.com/paulmann/MD.Viewer.Windows/blob/main/README
 ## लाइसेंस
 
 PolyForm Noncommercial 1.0.0 — [LICENSE](https://github.com/paulmann/MD.Viewer.Windows/blob/main/LICENSE) देखें।
+
+## 1.8.0 में नया
+
+* **संगतता प्रोफ़ाइल** — `full`, `commonmark`, `github`, `obsidian` (`--profile`, उपनाम `gfm`, `common-mark`, `cm`, `strict`)।
+* **Mermaid** — नौ और नेटिव प्रकार: `sankey-beta`, `radar-beta`, `treemap-beta`, `kanban`, `packet-beta`, `requirementDiagram`, `architecture-beta`, C4 और `zenuml`।
+* **एडिटर** — स्लैश कमांड, HTML क्लिपबोर्ड से Markdown, एंकर/फ़ाइल/emoji/TeX ऑटो-पूर्णता।
+* **दस्तावेज़** — DOCX निर्यात/आयात, इतिहास सहित ड्राफ़्ट ऑटोसेव, फ़ाइल खोज (`Ctrl+Shift+F`), ऑफ़लाइन लिंक जाँच (`--check-links`) और पुनर्बद्ध शॉर्टकट।
+* 575 जाँचें, 0 कंपाइलर चेतावनियाँ।

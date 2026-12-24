@@ -1,2 +1,2 @@
 ---
-*[repository](https://github.com/paulmann/MD.Viewer.Windows) · [releases](https://github.com/paulmann/MD.Viewer.Windows/releases) · PolyForm Noncommercial 1.0.0*
+*[репозиторий](https://github.com/paulmann/MD.Viewer.Windows) · [релизы](https://github.com/paulmann/MD.Viewer.Windows/releases) · PolyForm Noncommercial 1.0.0*

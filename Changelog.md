@@ -4,6 +4,80 @@ The canonical history is
 [CHANGELOG.md](https://github.com/paulmann/MD.Viewer.Windows/blob/main/CHANGELOG.md) (Keep a
 Changelog format).
 
+## 1.8.0 — 2026-12-24
+
+* **Mermaid**: native `sankey-beta`, `radar-beta`, `treemap-beta`, `kanban`, `packet-beta`, `requirementDiagram`, `architecture-beta`, C4 and `zenuml` with validation and tests.
+* **Profiles**: `full`, `commonmark`, `github`, `obsidian` (`--profile`, aliases `gfm`, `common-mark`, `cm`, `strict`).
+* **Editor**: slash commands, HTML/CF_HTML paste to Markdown, completion for anchors/files/emoji/TeX.
+* **Documents**: DOCX export/import, draft autosave with 20 snapshots, Find in Files (`Ctrl+Shift+F`), Link Checker (`--check-links`), rebindable keymap.
+* **Quality**: fuzzing, soak, 120 KB benchmark; 575 checks, zero warnings; fixed heading numbering, clipboard retries, gantt overflow, pie NaN/Infinity and block column limits.
+
+## 1.7.0 — 2026-12-24
+
+* **Reading experience**: rendered-view selection, copy and a context menu (copy, copy link, copy
+  code, copy code with line numbers, expand/collapse); editor Format menu, auto-pairs, smart typing,
+  line operations, table editor dialog and symbol palette; Find & Replace (`Ctrl+H`) with match
+  cases, whole word, regular expressions and whole-document scope.
+* **Formulas**: physics/chemistry/unit commands (`\ce`, `\pu`, `\si`, `\qty`, `\bra`, `\ket`, `\dv`,
+  `\pdv`), equation tags and `\eqref`, colours, macros (`\newcommand`, `\def`), symbol palette.
+* **Diagrams**: `erDiagram`, `gitGraph`, `mindmap`, `timeline`, `quadrantChart`, `xychart` and
+  `block` drawn natively; Graphviz DOT, D2 and PlantUML sequence/class subsets translated into the
+  native renderer; failed conversion falls back to the code card.
+* **Markdown**: safe HTML subset mapped to native nodes (`<details>/<summary>`, `<kbd>`, `<mark>`,
+  `<sub>`, `<sup>`, `<br>`); CommonMark delimiter-stack emphasis; ~350 HTML5 entities; multi-line
+  setext headings; deterministic fuzzing and a large-document benchmark.
+* **Code blocks**: line numbers, diff colours for `diff`/`patch`, collapsing over 24 lines and
+  numbered copy.
+* **Inputs and exports**: CSV/TSV, `.ipynb`, reStructuredText, AsciiDoc, LaTeX, Rmd/qmd converted on
+  open; exports HTML (formulas and diagrams embedded), EPUB 3, SVG, PNG scale (`--export-scale`),
+  PDF paper size (`--paper a4|letter`), print page ranges.
+* **Large documents**: incremental block layout reuse and background layout above 200 000
+  characters.
+* **Reading settings**: text size, line spacing, body font, focus mode, pinned column width and
+  palette JSON overrides; accessibility objects and Tab/Enter link navigation.
+* **New CLI switches**: `--export epub|svg`, `--export-scale`, `--paper`, `--collapse-code`,
+  `--font-size`, `--line-height`, `--reading-font`, `--palette`, `--focus`.
+* Tests: 339 → 460 checks.
+
+## 1.6.3 — 2026-12-23
+
+* **Security review fixes (MDV-001…009)**: UNC links are checked before any SMB probe (local
+  documents refuse them, SMB documents stay on their share, confirmation precedes `File.Exists`);
+  ShellExecute uses an image/PDF allowlist; redirects and images pin the validated DNS address
+  (no rebinding), resolver cache has TTL and fails closed; image cache is a bounded LRU with
+  downscaling and SHA-256 data-URI keys; only PNG/JPEG/GIF/WebP signatures reach GDI+; headless
+  exports need `--allow-remote-images`; tab drops need a live own-process HWND; remote images have
+  a 10 s per-layout budget; reloads enforce the 64 MB cap. 322 → 339 checks.
+
+## 1.6.2 — 2026-12-23
+
+* **External images consent**: external http/https images are blocked by default; when the open
+  document references them, a bar shows **Allow external images** for that document/tab and
+  re-layouts after clicking. Command palette entry, six languages, AST-based `DocumentImages`
+  detection, headless exports/printing keep loading images. 319 → 322 checks.
+
+## 1.6.1 — 2026-12-23
+
+* **Security (source layer)**: URLs with credentials, empty hosts or over 8 192 chars are rejected;
+  redirects are validated hop by hop (http/https + host only, max 5, no https → http downgrade, no
+  public → private transition); remote images on loopback/private/link-local hosts are blocked
+  unless the document is on the same host, https documents cannot load http images, SMB images must
+  stay on the document's share, and remote requests are capped at 24 per layout with an 8 s timeout;
+  exported HTML drops UNC/protocol-relative URLs; URL-derived file names are sanitized. 305 → 319
+  checks (`source security` suite).
+
+## 1.6.0 — 2026-12-23
+
+* **URL and SMB sources**: open http/https URLs (`File → Open URL…`, `Ctrl+L`, CLI, drag-and-drop,
+  recent, session) and `\\server\share\…` paths; relative images/links resolve against the document
+  URL/share, remote images load with 64 MB / 100 MP / 32 000 px limits, `--export` accepts URLs,
+  URL documents save via Save As. HTTP `Content-Type charset` is honoured; device namespaces stay
+  blocked; a local document never triggers SMB via an absolute UNC image.
+* **Menu placement**: the `…` File-menu button is now the first button in the far-left corner;
+  second/third-level menus stay on its monitor (`--menu-dump` reports submenus); 305 checks.
+* **Docs**: privacy/about text, README, docs and wiki describe on-demand network access instead of
+  "no network at all".
+
 ## 1.5.0 — 2026-12-23
 
 * **UI and installer**: the toolbar title no longer overlaps the copy buttons; the language picker is a dropdown list; About/Settings/FindBar text fits all six languages; the installer is localized for all six interface languages.

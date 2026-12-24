@@ -3,6 +3,56 @@
 Die vollständige Historie steht in
 [CHANGELOG.md](https://github.com/paulmann/MD.Viewer.Windows/blob/main/CHANGELOG.md).
 
+## 1.8.0 — 2026-12-24
+
+* **Mermaid**: nativ `sankey-beta`, `radar-beta`, `treemap-beta`, `kanban`, `packet-beta`, `requirementDiagram`, `architecture-beta`, C4 und `zenuml` mit Validierung und Tests.
+* **Profile**: `full`, `commonmark`, `github`, `obsidian` (`--profile`, Aliasse `gfm`, `common-mark`, `cm`, `strict`).
+* **Editor**: Slash-Befehle, HTML/CF_HTML-Einfügen als Markdown, Vervollständigung für Anker/Dateien/Emoji/TeX.
+* **Dokumente**: DOCX-Export/-Import, Entwurfs-Autospeichern mit 20 Schnappschüssen, Dateisuche (`Ctrl+Shift+F`), Linkprüfung (`--check-links`), umbelegbare Tastenkürzel.
+* **Qualität**: Fuzzing, Soak, 120-KB-Benchmark; 575 Prüfungen, 0 Warnungen; behoben: Überschriftennummerierung, Clipboard-Wiederholungen, Gantt-Überlauf, Pie-NaN/Infinity und Block-Spaltenlimit.
+
+## 1.7.0 — 2026-12-24
+
+* Leseerlebnis: Auswahl/Kontextmenü in der gerenderten Ansicht; Editor: Format-Menü, Auto-Paare, Zeilenoperationen; Formeln: Physik/Chemie/Einheiten, Gleichungsnummern, Farben, Makros; native `erDiagram`, `gitGraph`, `mindmap`, `timeline`, `quadrantChart`, `xychart`, `block`; DOT/D2/PlantUML-Adapter; sicheres HTML-Subset; Eingabeformate CSV/TSV, ipynb, RST, AsciiDoc, LaTeX, Rmd/qmd; Export EPUB 3/PDF/SVG; 460 Prüfungen.
+
+## 1.6.3 — 2026-12-23
+
+* **Fixes aus dem Sicherheitsreview (MDV-001…009)**: UNC-Links werden vor jeder SMB-Anfrage geprüft
+  (lokale Dokumente lehnen sie ab, SMB-Dokumente bleiben auf ihrer Freigabe, Bestätigung vor
+  `File.Exists`); ShellExecute nutzt eine Bild/PDF-Allowlist; Weiterleitungen und Bilder binden die
+  geprüfte DNS-Adresse (kein Rebinding), der Resolver-Cache hat TTL und schlägt geschlossen fehl; der
+  Bild-Cache ist ein begrenzter LRU mit Skalierung und SHA-256-Data-URI-Schlüsseln; nur
+  PNG/JPEG/GIF/WebP-Signaturen erreichen GDI+; Headless-Exporte brauchen `--allow-remote-images`;
+  Tab-Drops brauchen ein lebendes eigenes HWND; Remote-Bilder haben 10 s Budget pro Layout;
+  Neuladen hält das 64-MB-Limit ein. 322 → 339 Prüfungen.
+
+## 1.6.2 — 2026-12-23
+
+* **Zustimmung für externe Bilder**: externe http/https-Bilder sind standardmäßig blockiert; nutzt
+  das geöffnete Dokument solche Bilder, erscheint eine Leiste mit **Externe Bilder erlauben** für
+  dieses Dokument/Tab und ordnet die Seite neu an. Befehl in der Palette, sechs Sprachen,
+  `DocumentImages`-AST-Erkennung, Headless-Export und Druck laden Bilder weiterhin. 319 → 322 Prüfungen.
+
+## 1.6.1 — 2026-12-23
+
+* **Sicherheit der Quellschicht**: URLs mit Zugangsdaten, leerem Host oder über 8 192 Zeichen werden
+  abgelehnt; Weiterleitungen werden pro Schritt geprüft (nur http/https mit Host, max. 5, kein
+  https → http, kein public → private); entfernte Bilder auf Loopback-/privaten/Link-Local-Hosts
+  sind gesperrt, außer das Dokument liegt auf demselben Host; https-Dokumente laden keine
+  http-Bilder; SMB-Bilder bleiben auf der Freigabe des Dokuments; 24 Remote-Anfragen pro Layout und
+  8 s Timeout; HTML-Export entfernt UNC- und protokollrelative URLs; Dateinamen aus URLs werden
+  bereinigt. 305 → 319 Prüfungen (`source security`).
+
+## 1.6.0 — 2026-12-23
+
+* **URL- und SMB-Quellen**: http/https-URLs (`Datei → URL öffnen…`, `Ctrl+L`, CLI, Drag-and-drop,
+  Zuletzt, Sitzung) und `\\server\share\…`-Pfade; relative Bilder/Links lösen sich gegen URL/Freigabe
+  auf, entfernte Bilder mit 64 MB / 100 MP / 32 000 px, `--export` akzeptiert URLs, URL-Dokumente
+  speichern über „Speichern unter“. HTTP-`Content-Type charset` wird beachtet; Geräte-Namespaces
+  bleiben gesperrt; lokale Dokumente lösen kein SMB über ein absolutes UNC-Bild aus.
+* **Menüplatzierung**: die `…`-Dateimenü-Schaltfläche ist die erste Schaltfläche links oben;
+  Untermenüs bleiben auf ihrem Monitor (`--menu-dump` meldet Untermenüs); 305 Prüfungen.
+
 ## 1.5.0 — 2026-12-23
 
 * **Oberfläche und Installer**: der Werkzeugleisten-Titel überlappt nicht mehr die Kopierknöpfe; die Sprachauswahl ist eine Dropdown-Liste; About/Einstellungen/FindBar-Texte passen in alle sechs Sprachen; der Installer ist für alle sechs Oberflächensprachen lokalisiert.

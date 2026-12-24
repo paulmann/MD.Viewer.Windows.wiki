@@ -2,7 +2,7 @@
 
 ## 安装
 
-运行 `MD.Viewer-1.5.0-setup.exe`：安装到 `C:\Program Files\Deynekin\MD.Viewer`，创建开始菜单/桌面快捷方式并关联 `.md`（静默参数见 `docs/INSTALLER.md`）。
+运行 `MD.Viewer-1.6.3-setup.exe`：安装到 `C:\Program Files\Deynekin\MD.Viewer`，创建开始菜单/桌面快捷方式并关联 `.md`（静默参数见 `docs/INSTALLER.md`）。
 **便携**：`mdview.exe` 可放在任意位置，.NET 运行时已内置；`--portable` 或 exe 旁的 `mdview.portable`
 标记文件会把 `settings.json` 放在程序目录。
 
@@ -22,7 +22,7 @@
 ## 安全
 
 可执行文件永不启动（仅提供在资源管理器中定位）；其他本地文件和文档目录外的路径需要确认（默认“否”）；
-UNC/网络路径全部忽略；超过 64 MB 的文档拒绝打开，二进制文件（前 4 KB 含 NUL）需要确认。详见
+UNC/SMB 路径与 http/https URL 可按需打开；超过 64 MB 的文档拒绝打开，二进制文件（前 4 KB 含 NUL）需要确认。详见
 [故障排除](Troubleshooting-zh) 和 [命令行](Command-Line-zh)。
 
 ## 快捷键
@@ -34,3 +34,12 @@ UNC/网络路径全部忽略；超过 64 MB 的文档拒绝打开，二进制文
 ## 设置
 
 `%APPDATA%\MD.Viewer\settings.json`（便携模式下在 exe 旁）；原子写入；超过 1 MB 的文件被忽略。
+
+## 1.8.0 新功能
+
+* **Markdown 配置** — 设置 → Markdown 配置，或 `--profile full|commonmark|github|obsidian`。
+* **斜杠菜单** — 在编辑器行首或空格后输入 `/`；上下键选择，Enter 插入。
+* **粘贴 HTML** — 复制富文本后在编辑器中按 `Ctrl+V` 会转为 Markdown，仅保留安全 URL。
+* **DOCX** — `mdview notes.md --export docx`；导入器校验 ZIP 限制并拒绝垃圾包。
+* **自动保存与快捷键** — 草稿每 15 秒保存并在打开时恢复；**设置 → 快捷键** 可重绑命令并检测冲突。
+* **文件搜索与链接** — `Ctrl+Shift+F` 搜索文件夹；`--check-links notes.md` 报告锚点、本地文件和不安全目标。

@@ -2,6 +2,50 @@
 
 完整历史见 [CHANGELOG.md](https://github.com/paulmann/MD.Viewer.Windows/blob/main/CHANGELOG.md)。
 
+## 1.8.0 — 2026-12-24
+
+* **Mermaid**：原生 `sankey-beta`、`radar-beta`、`treemap-beta`、`kanban`、`packet-beta`、`requirementDiagram`、`architecture-beta`、C4 和 `zenuml`，带校验与测试。
+* **配置**：`full`、`commonmark`、`github`、`obsidian`（`--profile`，别名 `gfm`、`common-mark`、`cm`、`strict`）。
+* **编辑器**：斜杠命令、HTML/CF_HTML 粘贴为 Markdown、锚点/文件/emoji/TeX 自动补全。
+* **文档**：DOCX 导出/导入、带 20 个快照的草稿自动保存、文件搜索（`Ctrl+Shift+F`）、链接检查（`--check-links`）、可重绑快捷键。
+* **质量**：模糊测试、soak、120 KB 基准；575 项检查，0 条警告；修复标题编号、剪贴板重试、gantt 溢出、pie NaN/Infinity 和 block 列数上限。
+
+## 1.7.0 — 2026-12-24
+
+* 阅读体验：渲染视图选择与右键菜单；编辑器：格式菜单、自动配对、行操作；公式：物理/化学/单位、公式编号、颜色、宏；原生 `erDiagram`、`gitGraph`、`mindmap`、`timeline`、`quadrantChart`、`xychart`、`block`；DOT/D2/PlantUML 适配；安全 HTML 子集；输入格式 CSV/TSV、ipynb、RST、AsciiDoc、LaTeX、Rmd/qmd；EPUB 3/PDF/SVG 导出；460 项检查。
+
+## 1.6.3 — 2026-12-23
+
+* **安全审查修复（MDV-001…009）**：UNC 链接在任何 SMB 探测前先检查（本地文档直接拒绝，SMB 文档
+  仅限自身共享，确认对话框先于 `File.Exists`）；ShellExecute 改用图片/PDF 白名单；重定向与图片
+  固定已验证的 DNS 地址（防止 rebinding），解析缓存带 TTL 且失败时按私有处理；图片缓存改为有界
+  LRU（降采样与 SHA-256 data-URI 键）；仅 PNG/JPEG/GIF/WebP 签名进入 GDI+；无窗口导出需
+  `--allow-remote-images`；标签拖放需要本进程的有效 HWND；每次排版远程图片有 10 秒预算；重新加载
+  遵守 64 MB 上限。检查数 322 → 339。
+
+## 1.6.2 — 2026-12-23
+
+* **外部图片许可**：外部 http/https 图片默认被阻止；若打开的文档使用外部图片，会在文档上方显示
+  **允许外部图片** 按钮条（针对当前文档/标签页），点击后重新排版。命令面板提供入口，六种语言，
+  基于 AST 的 `DocumentImages` 检测；无窗口导出与打印保持加载图片。检查数 319 → 322。
+
+## 1.6.1 — 2026-12-23
+
+* **来源层安全**：拒绝含凭据、空主机或超过 8 192 字符的 URL；逐跳校验重定向（仅 http/https 且有主机、
+  最多 5 次、禁止 https → http 与 public → private）；除非文档位于同一主机，远程图片禁止访问
+  loopback/私有/link-local 主机；https 文档不加载 http 图片；SMB 图片只能留在文档所在共享；
+  每次排版最多 24 个远程请求、8 秒超时；导出的 HTML 丢弃 UNC 与协议相对 URL；由 URL 派生的文件名
+  会净化。305 → 319 项检查（`source security`）。
+
+## 1.6.0 — 2026-12-23
+
+* **URL 与 SMB 来源**：支持打开 http/https URL（「文件 → 打开 URL…」、`Ctrl+L`、CLI、拖放、最近文件、会话）
+  与 `\\server\share\…` 路径；相对图片/链接以文档 URL/共享为基准解析，远程图片沿用 64 MB / 1 亿像素 /
+  单边 32 000 px 限制；`--export` 接受 URL，URL 文档通过「另存为」保存。遵循 HTTP `Content-Type charset`；
+  设备命名空间仍被拒绝；本地文档不会因绝对 UNC 图片而触发 SMB。
+* **菜单位置**：`…` 文件菜单按钮移至工具栏最左侧第一位；二级/三级菜单保持在其显示器上
+  （`--menu-dump` 报告子菜单）；共 305 项检查。
+
 ## 1.5.0 — 2026-12-23
 
 * **界面与安装程序**：工具栏标题不再遮挡复制按钮；语言选择改为下拉列表；“关于”/设置/查找文本在六种语言下都能完整显示；安装程序已本地化为全部六种界面语言。

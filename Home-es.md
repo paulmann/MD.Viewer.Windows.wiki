@@ -16,8 +16,8 @@ instalador 35,1 MB · exe portátil 50 MB
 | **Herramientas** | Estadísticas del documento, editor externo, copiar ruta/nombre, modo portátil (`--portable` / `mdview.portable`) |
 | **Idiomas** | Inglés, ruso, alemán, español, chino e hindi (Ajustes → Idioma, `--lang`) |
 | **Fórmulas/diagramas** | KaTeX/MathJax (~210 símbolos), Mermaid: flowchart, sequence, pie, class, state, gantt, journey |
-| **Seguridad** | Confirmación de enlaces, sin ejecutar ejecutables, bloqueo UNC, saneador de URL, límites de parser/imagen/archivo, guardado atómico, `--force` |
-| **Sin red** | Cero peticiones de red: las imágenes remotas solo se marcan |
+| **Seguridad** | Confirmación de enlaces, sin ejecutar ejecutables, espacios de dispositivo bloqueados, fuentes SMB/URL bajo demanda, saneador de URL, límites de parser/imagen/archivo, guardado atómico, `--force` |
+| **Red** | Solo bajo demanda: URL http/https (`Ctrl+L`, CLI, arrastre) y rutas SMB con sus imágenes/enlaces relativos; un documento local no activa SMB |
 
 ## Páginas del wiki
 
@@ -39,3 +39,11 @@ instalador 35,1 MB · exe portátil 50 MB
 ## Licencia
 
 PolyForm Noncommercial 1.0.0 — ver [LICENSE](https://github.com/paulmann/MD.Viewer.Windows/blob/main/LICENSE).
+
+## Novedades de la 1.8.0
+
+* **Perfiles de compatibilidad** — `full`, `commonmark`, `github`, `obsidian` (`--profile`, alias `gfm`, `common-mark`, `cm`, `strict`).
+* **Mermaid** — nueve tipos nativos más: `sankey-beta`, `radar-beta`, `treemap-beta`, `kanban`, `packet-beta`, `requirementDiagram`, `architecture-beta`, C4 y `zenuml`.
+* **Editor** — comandos de barra, pegado de HTML como Markdown, autocompletado de anclas, archivos, emoji y TeX.
+* **Documentos** — exportación/importación DOCX, autoguardado de borradores con historial, búsqueda en archivos (`Ctrl+Shift+F`), comprobador de enlaces offline (`--check-links`) y atajos reasignables.
+* 575 comprobaciones, 0 advertencias del compilador.

@@ -23,10 +23,11 @@ folder open directly. Other local files and paths outside the document folder as
 blocklist) are **never launched** — the app only offers to reveal them in Explorer (`explorer.exe
 /select` via `ArgumentList`).
 
-UNC/network paths (`\\host\share`, `//host/share`, `file://server/...`) are ignored for images,
-links, recent files, `OpenFile` and session restore, because touching them triggers SMB/NTLM
-requests. Links to `png/jpg/jpeg/gif/webp/pdf` in the document folder open through the system
-association.
+SMB/UNC paths (`\\server\share\…`, `file://server/...`) and http/https URLs open on demand: use
+`File → Open URL…` (`Ctrl+L`), the CLI, or drop a file/URL onto the window. A relative image/link in
+an SMB or URL document resolves against that document; a local document still does not open an
+absolute UNC image. Device namespaces (`\\.\`, `\\?\`) are refused. Links to
+`png/jpg/jpeg/gif/webp/pdf` in the document folder open through the system association.
 
 Exported HTML drops control characters and unsafe schemes (`javascript:`, `data:text/html`,
 `file:`, malformed `java<TAB>script:`); only the allowlist plus `data:image/png|jpeg|gif|webp` remains.
@@ -51,10 +52,37 @@ Excess content degrades to text/empty math row instead of crashing. Diagnostics 
 Unknown command or environment. See [Formulas](Formulas) for the supported set; a formula never
 breaks the rest of the page.
 
+## A long code block is collapsed
+
+**View → Collapse long code blocks** is on: blocks over 24 lines show a 12-line preview and a *Show
+all N more lines* bar. Click the bar, or right-click the block → *Show all lines*; to see every block
+expanded, turn the option off. Right-click also offers *Copy code* and *Copy code with line numbers*.
+
+## A large document takes a moment to appear
+
+Documents above 200 000 characters are parsed and laid out on a background thread; a *Laying out a
+large document…* toast shows meanwhile, the window stays responsive, and the result of an outdated
+edit is discarded. Unchanged blocks are reused on the following layouts.
+
+## Focus mode hides part of the page
+
+**View → Focus mode** dims everything except the block in the middle of the viewport (150/255
+surface veil) to help reading long text. Scroll to move the focus; turn the switch off to restore the
+normal page.
+
+## Text size, font or colours do not change
+
+The reader controls live in the **View** menu: *Text size* (14–22 px), *Line spacing* (1.4–2.0),
+*Reading font* (theme default or an installed family), *Column width*, *Focus mode*. A custom palette
+is JSON in `settings.json` (`PaletteJson`), e.g. `{"Surface":"#fdf6e3"}`: an invalid document, unknown
+key or bad colour is ignored and the theme stays unchanged. A font that is not installed falls back
+to the UI font.
+
 ## The menu appears on the wrong monitor
 
-Fixed in 1.4.1 — the dropdown is anchored in screen coordinates and moved back if anything relocated
-it. Older builds: update.
+Fixed in 1.6.0 — the `…` File-menu button is the first button in the far-left corner, and
+second/third-level menus unfold to the right, clamped to the button's monitor. `--menu-dump` prints
+the button, menu and submenu rectangles with their monitor match. Older builds: update.
 
 ## The window is not where I left it
 
@@ -72,7 +100,9 @@ goes through `PrintWindow`, or `-Task shots` for the full smoke suite. Existing 
 `%APPDATA%\MD.Viewer\settings.json`. With `--portable` or a `mdview.portable` marker file,
 `settings.json` lives next to `mdview.exe`. Settings are written atomically and files over 1 MB are
 ignored (defaults are used). `--reset-settings` restores defaults. `--diagnostics` prints the actual
-settings directory and its source (`roaming`, `portable` or `override`).
+settings directory and its source (`roaming`, `portable` or `override`). Reader fields stored there:
+`ReadingFontSize`, `ReadingLineHeight`, `ReadingFont`, `PaletteJson`, `FocusMode`, `ColumnWidth`,
+`CollapseCode`.
 
 ## A document opens in the wrong mode or encoding
 
@@ -89,3 +119,10 @@ mdview.exe --ui-dump        # control geometry and layout statistics
 ```
 
 Diagnostics never print document content.
+
+## 1.8.0 notes
+
+* Unknown `--profile` value — the command line refuses it (`unknown profile`); Settings falls back to `full`.
+* A draft was restored on open — an autosave snapshot newer than the file exists; save the document or discard the draft.
+* `--check-links` works offline on local files only; it reports unsafe schemes, UNC/device paths and missing anchors without opening anything.
+* DOCX import refuses packages over 512 entries or 32 MB unpacked and any path traversal.
